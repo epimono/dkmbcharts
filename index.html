@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-knitted Möbius band — four charts</title>
+<meta name="description" content="Free printable PDF charts for a double-knitted Möbius band: wave, arrow, diamond and fret.">
+<style>
+  :root{
+    --paper:#f7f2e8; --card:#eef4f4; --ink:#1f2a33; --navy:#000080;
+    --blue:#1B4965; --purple:#800080; --rule:#d9d2c3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:17px/1.55 Georgia,"Times New Roman",serif}
+  header,main,footer{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{padding-top:56px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+  h1{margin:0 0 10px;color:var(--navy);font-weight:normal;font-size:clamp(30px,4.5vw,46px);line-height:1.15}
+  .lede{margin:0;max-width:62ch;font-size:19px}
+  .all{display:inline-block;margin-top:18px;color:var(--purple)}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px;padding-top:32px;padding-bottom:40px}
+  @media (max-width:480px){main{grid-template-columns:1fr}}
+  figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  figure img{display:block;width:100%;height:auto;background:var(--card);border-bottom:1px solid var(--rule)}
+  figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
+  figcaption h2{margin:0;font-weight:normal;font-size:22px;color:var(--navy)}
+  figcaption p{margin:2px 0 0;font-size:15px;color:#5b6470}
+  a.btn{flex:none;text-decoration:none;color:#fff;background:var(--blue);padding:9px 16px;border-radius:4px;font-size:16px}
+  a.btn:hover,a.btn:focus-visible{background:#123349}
+  a.btn:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+  footer{border-top:1px solid var(--rule);padding-top:18px;padding-bottom:48px;font-size:15px;color:#5b6470}
+</style>
+</head>
+<body>
+<header>
+  <h1>Double-knitted Möbius band</h1>
+  <p class="lede">Four colourwork charts for a double-knitted Möbius band: wave, arrow, diamond and fret. Each chart is a one-page PDF you can download and print.</p>
+</header>
+
+<main>
+  <figure>
+    <img src="previews/wave.svg" alt="Wave chart: a stepped wave rising to a single peak" loading="lazy">
+    <figcaption>
+      <div><h2>Wave</h2><p>width 15 · round 105</p></div>
+      <a class="btn" href="pdfs/wavymb.pdf" download>Download PDF</a>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="previews/arrow.svg" alt="Arrow chart: a diagonal block forming an arrow" loading="lazy">
+    <figcaption>
+      <div><h2>Arrow</h2><p>width 15 · round 98</p></div>
+      <a class="btn" href="pdfs/arrowmb.pdf" download>Download PDF</a>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="previews/diamond.svg" alt="Diamond chart: half-diamonds in alternating colours" loading="lazy">
+    <figcaption>
+      <div><h2>Diamond</h2><p>width 14 · round 112</p></div>
+      <a class="btn" href="pdfs/diamondmb.pdf" download>Download PDF</a>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="previews/fret.svg" alt="Fret chart: a Greek-key fret" loading="lazy">
+    <figcaption>
+      <div><h2>Fret</h2><p>width 16 · round 105</p></div>
+      <a class="btn" href="pdfs/fretmb.pdf" download>Download PDF</a>
+    </figcaption>
+  </figure>
+</main>
+
+<footer>
+  <p>© 2026 Shiying Dong · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+  <p>Click a chart to see it at full size, or use the button to download the PDF.</p>
+</footer>
+
+<script>
+  // Clicking a preview opens it full size in a new tab.
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.style.cursor='zoom-in';
+    img.addEventListener('click',function(){window.open(img.src,'_blank','noopener');});
+  });
+</script>
+</body>
+</html>

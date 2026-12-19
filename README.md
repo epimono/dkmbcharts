@@ -2,7 +2,7 @@
 
 Free printable charts for a double-knitted Möbius band: wave, arrow, diamond and fret.
 
-**Download page:** https://YOUR-USERNAME.github.io/REPO-NAME/
+**Download page:** https://epimono.github.io/dkmbcharts/
 
 | Design  | PDF                     |
 |---------|-------------------------|
@@ -17,7 +17,6 @@ Free printable charts for a double-knitted Möbius band: wave, arrow, diamond an
 index.html          the download page
 previews/*.svg      chart previews shown on the page
 pdfs/*.pdf          the four PDFs
-source/             optional: the editable Inkscape SVG
 ```
 
 ## Licence
