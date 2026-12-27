@@ -35,11 +35,24 @@
   footer{margin-top:56px;border-top:1px solid var(--rule);padding:22px 0 56px;color:var(--muted);font-size:15px}
   footer p{margin:0 0 8px}
   /* ---- page-specific ---- */
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:720px){.photos{grid-template-columns:1fr 1fr}}
+  .photos a{display:block;text-decoration:none;color:var(--ink)}
+  .photos img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;border:1px solid var(--rule);background:#fff}
+  .photos span{display:block;margin-top:6px;font-size:15px;color:var(--muted)}
   .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:24px}
   @media (max-width:480px){.charts{grid-template-columns:1fr}}
   figure{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
   figure img{display:block;width:100%;height:auto;background:#eef4f4;border-bottom:1px solid var(--rule);cursor:zoom-in}
   figcaption{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px}
+  ul.videos{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  ul.videos a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);
+    background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 16px}
+  ul.videos a:hover{border-color:var(--accent)}
+  ul.videos .play{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);position:relative}
+  ul.videos .play::after{content:"";position:absolute;left:12px;top:9px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+  .note{margin:10px 0 0;font-size:15.5px}
+  .note:empty{display:none}
 </style>
 </head>
 <body>
@@ -47,7 +60,10 @@
 <header>
   <p class="kicker">Double Knitted Charts with Ribbon Cast-On</p>
   <h1>Möbius Band</h1>
-  <p class="lede">Four colourwork charts for a double-knitted Möbius band: wave, arrowhead, diamond and fret.</p>
+  <p class="lede">Four colorwork charts for a double-knitted Möbius band to practice the ribbon cast-on: wave, arrowhead, diamond, and fret.</p>
+  <p class="lede">Each chart has an odd total repeat and a different parity for the pair (period size, width). When both are odd, the result is cleanest. When one of them is even, a half-stitch jog appears in the work. The instructions differ slightly depending on the parity.</p>
+  <p class="lede">An even total repeat follows instructions similar to those for an even period size, except that the cast-on ends at the end of a period rather than in the middle.</p>
+  <p class="lede">Overall, the color-coded method is the most flexible and the single-needle-tip method the least. However, the single-needle-tip method doesn't need a cable connector or two extra needle tips for the setup, and it needs only half as much moving of the yarn back and forth, which can save time for English-style knitters.</p>
   <p class="byline">Charts by Shiying Dong</p>
 </header>
 
@@ -58,7 +74,9 @@
     <figure>
       <img src="previews/wave.svg" alt="Wave chart: a stepped wave rising to a single peak" loading="lazy">
       <figcaption>
-        <div><h3>Wave</h3><p class="meta">width 15 · round length 105</p></div>
+        <div><h3>Wave</h3><p class="meta">width 15 · round length 105</p>
+          <p class="note">This pattern needs the most accuracy around the cast-on. The color-coded method is recommended. Each half-box is one wrap.</p>
+        </div>
         <div class="btns">
           <a class="btn" href="pdfs/wavymb.pdf" download>Download PDF</a>
         </div>
@@ -67,7 +85,9 @@
     <figure>
       <img src="previews/arrow.svg" alt="Arrowhead chart: a diagonal block forming an arrowhead" loading="lazy">
       <figcaption>
-        <div><h3>Arrowhead</h3><p class="meta">width 15 · round length 98</p></div>
+        <div><h3>Arrowhead</h3><p class="meta">width 15 · round length 98</p>
+          <p class="note">A cast-on box in this pattern means a pair of wraps, one on the top needle and one on the bottom. Either can come first, as long as you are consistent. The exception is the single-needle-tip method: make the knot on the top needle, start each wrap at the bottom and end it at the top, and use the “under” method for reordering. In the figure-eight method, use “under” if the wrap starts at the bottom and “over” if it starts at the top.</p>
+        </div>
         <div class="btns">
           <a class="btn" href="pdfs/arrowmb.pdf" download>Download PDF</a>
           <a class="btn alt" href="pdfs/arrowmb-kppk.pdf" download>Download the alternating chart PDF</a>
@@ -75,9 +95,11 @@
       </figcaption>
     </figure>
     <figure>
-      <img src="previews/diamond.svg" alt="Diamond chart: half-diamonds in alternating colours" loading="lazy">
+      <img src="previews/diamond.svg" alt="Diamond chart: half-diamonds in alternating colors" loading="lazy">
       <figcaption>
-        <div><h3>Diamond</h3><p class="meta">width 14 · round length 112</p></div>
+        <div><h3>Diamond</h3><p class="meta">width 14 · round length 112</p>
+          <p class="note">Cast-on boxes are read as in the arrowhead chart. Here, the cast-on makes up the first half of the first round, and the second half is worked into the cast-on. Start reading the chart at A1. The lower row is there to help you get the colors right when working the second half of the first round.</p>
+        </div>
         <div class="btns">
           <a class="btn" href="pdfs/diamondmb.pdf" download>Download PDF</a>
           <a class="btn alt" href="pdfs/diamondmb-kppk.pdf" download>Download the alternating chart PDF</a>
@@ -87,7 +109,9 @@
     <figure>
       <img src="previews/fret.svg" alt="Fret chart: a Greek-key fret" loading="lazy">
       <figcaption>
-        <div><h3>Fret</h3><p class="meta">width 16 · round length 105</p></div>
+        <div><h3>Fret</h3><p class="meta">width 16 · round length 105</p>
+          <p class="note">Everything is the same as in the diamond chart, except that the cast-on ends in the middle of a pair. It is easier to start and end the cast-on on the bottom needle, so that the first working stitch is on the top. This order is also required if you use the single-needle-tip method.</p>
+        </div>
         <div class="btns">
           <a class="btn" href="pdfs/fretmb.pdf" download>Download PDF</a>
           <a class="btn alt" href="pdfs/fretmb-kppk.pdf" download>Download the alternating chart PDF</a>
@@ -95,8 +119,17 @@
       </figcaption>
     </figure>
   </div>
-  
-    <h2>Related videos</h2>
+
+  <h2>Finished work</h2>
+  <p class="section-note">A band knitted from each chart. Click a photo to see it at full size.</p>
+  <div class="photos">
+    <a href="work/wave.jpg"><img src="images/wave.jpg" width="900" height="900" alt="Wave Möbius band knitted in blue and pink" loading="lazy"><span>Wave</span></a>
+    <a href="work/arrow.jpg"><img src="images/arrow.jpg" width="900" height="900" alt="Arrowhead Möbius band knitted in blue and pink" loading="lazy"><span>Arrowhead</span></a>
+    <a href="work/diamond.jpg"><img src="images/diamond.jpg" width="900" height="900" alt="Diamond Möbius band knitted in blue and pink" loading="lazy"><span>Diamond</span></a>
+    <a href="work/fret.jpg"><img src="images/fret.jpg" width="900" height="900" alt="Fret Möbius band knitted in burgundy and pink" loading="lazy"><span>Fret</span></a>
+  </div>
+
+  <h2>Related videos</h2>
   <ul class="videos">
     <li><a href="https://youtu.be/sm7QOCrFp10"><span class="play" aria-hidden="true"></span>Start from a plain two-color Möbius band</a></li>
     <li><a href="https://youtu.be/JQz3HJ_vtbY"><span class="play" aria-hidden="true"></span>Practice the wave pattern</a></li>

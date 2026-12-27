@@ -19,7 +19,7 @@ previews/*.svg      chart previews shown on the page
 pdfs/*.pdf          the four PDFs
 ```
 
-## Licence
+## License
 
 © 2026 Shiying Dong
 
