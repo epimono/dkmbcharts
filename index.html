@@ -59,6 +59,17 @@
   .sumcap b{color:var(--navy);font-weight:bold}
   .summaries img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px;cursor:zoom-in}
   h1 + .byline{margin:-4px 0 20px}
+  .parity-wrap{overflow-x:auto;margin:6px 0 18px}
+  table.parity{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--card);border:1px solid var(--rule)}
+  .parity-note{margin:4px 0 8px;color:var(--muted);font-size:15px}
+  table.parity th,table.parity td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+  table.parity thead th{color:var(--navy);font-weight:normal;border-bottom:2px solid var(--navy)}
+  table.parity tbody tr:last-child td{border-bottom:none}
+  table.parity .odd{color:var(--ink)} table.parity .even{color:var(--accent)}
+  table.parity td.no{color:var(--muted)}
+  table.parity td.wrap{white-space:normal;min-width:190px}
+  .castons{margin:0 0 18px;padding-left:22px;font-size:16px}
+  .castons li{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -68,8 +79,30 @@
   <h1>Möbius Band</h1>
   <p class="byline">Charts by Shiying Dong</p>
   <p class="lede">Four colorwork charts for a double-knitted Möbius band to practice the ribbon cast-on: wave, arrowhead, diamond, and fret. In every chart, the yellow line marks the centerline.</p>
-  <p class="lede">Each chart has an odd total repeat and a different parity for the pair (period size, width). When both are odd, the result is cleanest. When one of them is even, a half-stitch jog appears in the work. The instructions differ slightly depending on the parity.</p>
+  <p class="lede">Each chart has an odd total repeat and a different parity for the pair (period size, width). When both are odd, the result is cleanest. When at least one of them is even, a half-stitch jog appears in the work. The instructions differ slightly depending on the parity.</p>
   <p class="lede">An even total repeat follows instructions similar to those for an even period size, except that the cast-on covers a whole number of periods, rather than starting or stopping in the middle of a period. When the total number of stitches in the round is even, an extra column appears on one side of the starting point. This isn't a mistake in your knitting; it's a consequence of the design.</p>
+  <p class="parity-note" id="parity-note">Parity cases for (repeat, period size, width). The jog disappears only when all three are odd; the extra column appears whenever the total number of stitches in a round, period size × repeat, is even.</p>
+  <div class="parity-wrap">
+    <table class="parity" aria-describedby="parity-note">
+      <thead><tr><th scope="col">Repeat</th><th scope="col">Period size</th><th scope="col">Width</th><th scope="col">Half-stitch jog</th><th scope="col">Extra column</th><th scope="col">Cast-on sits</th><th scope="col">Cast-on covers (R = repeat)</th><th scope="col">Example chart</th></tr></thead>
+      <tbody>
+        <tr><td class="odd">odd</td><td class="odd">odd</td><td class="odd">odd</td><td class="no">No</td><td class="no">No</td><td class="wrap">on the centerline, its own half-length round</td><td class="wrap">from mid-period: the last ½ period, then (R−1)/2 full periods</td><td><a href="#wave">Wave</a> (7, 15, 15)</td></tr>
+        <tr><td class="odd">odd</td><td class="even">even</td><td class="odd">odd</td><td>Yes</td><td>Yes</td><td class="wrap">on the centerline, its own half-length round</td><td class="wrap">from mid-period: the last ½ period, then (R−1)/2 full periods</td><td><a href="#arrowhead">Arrowhead</a> (7, 14, 15)</td></tr>
+        <tr><td class="odd">odd</td><td class="even">even</td><td class="even">even</td><td>Yes</td><td>Yes</td><td class="wrap">off the centerline, first half of round 1</td><td class="wrap">from the start of a period: (R−1)/2 full periods, then the first ½ period</td><td><a href="#diamond">Diamond</a> (7, 16, 14)</td></tr>
+        <tr><td class="odd">odd</td><td class="odd">odd</td><td class="even">even</td><td>Yes</td><td class="no">No</td><td class="wrap">off the centerline, first half of round 1</td><td class="wrap">from the start of a period: (R−1)/2 full periods, then the first ½ period</td><td><a href="#fret">Fret</a> (7, 15, 16)</td></tr>
+        <tr><td class="even">even</td><td class="odd">odd</td><td class="odd">odd</td><td>Yes</td><td>Yes</td><td class="wrap">on the centerline, its own half-length round</td><td class="wrap">R/2 full periods</td><td>—</td></tr>
+        <tr><td class="even">even</td><td class="even">even</td><td class="odd">odd</td><td>Yes</td><td>Yes</td><td class="wrap">on the centerline, its own half-length round</td><td class="wrap">R/2 full periods</td><td>—</td></tr>
+        <tr><td class="even">even</td><td class="even">even</td><td class="even">even</td><td>Yes</td><td>Yes</td><td class="wrap">off the centerline, first half of round 1</td><td class="wrap">R/2 full periods</td><td>—</td></tr>
+        <tr><td class="even">even</td><td class="odd">odd</td><td class="even">even</td><td>Yes</td><td>Yes</td><td class="wrap">off the centerline, first half of round 1</td><td class="wrap">R/2 full periods</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="parity-note">How the cast-on works, with R the repeat:</p>
+  <ul class="castons">
+    <li><b>R odd, odd width:</b> the cast-on sits on the centerline. It starts in the middle of a period, finishes the second half of that period, then works (R−1)/2 full periods. That makes half a round, which forms a round of its own.</li>
+    <li><b>R odd, even width:</b> the cast-on sits off the centerline. It starts at the beginning of a period and works (R−1)/2 full periods plus the first half of the next period. The other R/2 periods of round 1 are then knitted into it.</li>
+    <li><b>R even:</b> the cast-on always works R/2 whole periods.</li>
+  </ul>
   <p class="lede">Overall, the color-coded method is the most flexible and the easiest for most knitters, and the single-needle-tip method is the most difficult. However, the single-needle-tip method doesn't need a cable connector or two extra needle tips for the setup, and it needs only half as much moving of the yarn back and forth, which can save time for English-style knitters.</p>
   <p class="lede">The alternating chart is for the single-needle-tip method only. Starting from knit-purl, it shows the color of the first stitch in each pair.</p>
   <p class="lede">To follow the charts most easily, set up the cast-on so that the first pair you will work into is knit-purl. The first pair on the bottom needle during the cast-on is then purl-knit, because the Möbius join flips the stitches. Read the color of the corresponding box for that pair on the chart, place the yarn of that color on the left, and start wrapping from front to back.</p>
@@ -97,7 +130,7 @@
   <h2>Charts</h2>
   <p class="section-note">Each chart is a free one-page PDF. Arrowhead, diamond, and fret also come as an alternating chart. Click a chart to see it at full size.</p>
   <div class="charts">
-    <figure>
+    <figure id="wave">
       <img src="previews/wave.svg" alt="Wave chart: a stepped wave rising to a single peak" loading="lazy">
       <figcaption>
         <div><h3>Wave</h3><p class="meta">width 15 · round length 105</p>
@@ -108,7 +141,7 @@
         </div>
       </figcaption>
     </figure>
-    <figure>
+    <figure id="arrowhead">
       <img src="previews/arrow.svg" alt="Arrowhead chart: a diagonal block forming an arrowhead" loading="lazy">
       <figcaption>
         <div><h3>Arrowhead</h3><p class="meta">width 15 · round length 98</p>
@@ -120,7 +153,7 @@
         </div>
       </figcaption>
     </figure>
-    <figure>
+    <figure id="diamond">
       <img src="previews/diamond.svg" alt="Diamond chart: half-diamonds in alternating colors" loading="lazy">
       <figcaption>
         <div><h3>Diamond</h3><p class="meta">width 14 · round length 112</p>
@@ -132,7 +165,7 @@
         </div>
       </figcaption>
     </figure>
-    <figure>
+    <figure id="fret">
       <img src="previews/fret.svg" alt="Fret chart: a Greek-key fret" loading="lazy">
       <figcaption>
         <div><h3>Fret</h3><p class="meta">width 16 · round length 105</p>
